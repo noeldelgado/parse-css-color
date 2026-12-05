@@ -25,7 +25,7 @@ export function getHEX(hex) {
 }
 
 export function getHSL([, h, s, l, a = 1]) {
-  let hh = h;
+  let hh = h.toLowerCase();
   if (hh.endsWith('turn')) {
     hh = (parseFloat(hh) * 360) / 1;
   } else if (hh.endsWith('rad')) {

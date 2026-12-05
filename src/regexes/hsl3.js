@@ -10,4 +10,4 @@ const pattern = `^
   $
 `.replace(/\n|\s/g, '');
 
-export default new RegExp(pattern);
+export default new RegExp(pattern, 'i');

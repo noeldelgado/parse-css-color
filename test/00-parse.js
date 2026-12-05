@@ -93,6 +93,13 @@ describe('parse(<hsl>)', () => {
     parseOk('hsl( 240     , 0%     ,   0%    )', type, [240, 0, 0], 1);
     parseOk('hsl(-240, 100%, 50%)', type, [-240, 100, 50], 1);
   });
+  describe('non-case sensitive function names and units', () => {
+    parseOk('HSL(270, 60%, 70%)', type, [270, 60, 70], 1);
+    parseOk('HSLA(270, 60%, 70%, 0.5)', type, [270, 60, 70], 0.5);
+    parseOk('Hsl(270DEG 60% 70%)', type, [270, 60, 70], 1);
+    parseOk('hsl(4.71239RAD 60% 70%)', type, [270, 60, 70], 1);
+    parseOk('hsla(.75Turn 60% 70% / 50%)', type, [270, 60, 70], 0.5);
+  });
 });
 
 describe('parse(<rgb>)', () => {
@@ -133,6 +140,12 @@ describe('parse(<rgb>)', () => {
     parseFail('rgba(300%, 255, 281, 100%)');
     parseFail('rgba(300%, 255, 281, 1)');
     parseFail('rgb(300%, 255, 281)');
+  });
+  describe('non-case sensitive function names', () => {
+    parseOk('RGB(0, 0, 255)', type, [0, 0, 255], 1);
+    parseOk('RGBA(0, 0, 255, 0.5)', type, [0, 0, 255], 0.5);
+    parseOk('Rgb(0% 0% 100%)', type, [0, 0, 255], 1);
+    parseOk('rGBa(0 0 255 / 50%)', type, [0, 0, 255], 0.5);
   });
 });
 
