@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- case-insensitive `rgb()`, `rgba()`, `hsl()`, `hsla()` function names and hue units (`RGB(0, 0, 255)`, `hsl(270DEG 60% 70%)`)
 
 ## [0.2.1] - [#16](https://github.com/noeldelgado/parse-css-color/pull/16) - 2022-04-07
 ### Fixed
